@@ -60,13 +60,34 @@
     padding: 20px 16px 18px;
   }
   .wrap { max-width: 680px; margin: 0 auto; }
-  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
   .eyebrow {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-    color: var(--fast); background: var(--fast-soft); border: 1px solid var(--fast-border);
-    padding: 4px 10px; border-radius: 99px;
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: #0F172A; background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border: 1px solid #CBD5E1;
+    padding: 5px 11px 5px 8px; border-radius: 99px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
+  .eyebrow-ic {
+    width: 16px; height: 16px; flex-shrink: 0; color: #059669;
+  }
+  .eyebrow-sep {
+    width: 4px; height: 4px; border-radius: 50%; background: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); flex-shrink: 0;
+  }
+  .hero-brand-row {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-seal {
+    width: 60px; height: 60px; flex-shrink: 0; border-radius: 14px;
+    background: #FFFFFF; border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    padding: 3px;
+  }
+  .hero-seal img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .hero-title-wrap { flex: 1; min-width: 0; }
   .lang-btn {
     border: 1px solid var(--border-strong); background: var(--surface-subtle); color: var(--ink);
     padding: 5px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
@@ -219,10 +240,24 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <span class="eyebrow" data-i18n="eyebrow">Suuqa Caabudwaaq · Xaqiijin Gaar ah</span>
+      <span class="eyebrow">
+        <svg class="eyebrow-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#ECFDF5"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span data-i18n="eyebrow">Suuqa Caabudwaaq · Xaqiijin Gaar ah</span>
+        <span class="eyebrow-sep" aria-hidden="true"></span>
+      </span>
       <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
     </div>
-    <h1 data-i18n="title">Waayeel — Xaqiijinta Xogta Suuqa (20 Sano)</h1>
+    <div class="hero-brand-row">
+      <div class="hero-seal">
+        <img src="images/waayeel_seal.jpg" alt="Verified Partner Seal">
+      </div>
+      <div class="hero-title-wrap">
+        <h1 data-i18n="title">Waayeel — Xaqiijinta Xogta Suuqa (20 Sano)</h1>
+      </div>
+    </div>
     <p data-i18n="subtitle">Mahadsanid Waayeel. Waxaan si qoto dheer u darsay liiskii aad soo dirtay. Fadlan 60 ilbiriqsi ku xaqiiji 4-tan qodob si dalabkeenu u noqdo mid 100% sax ah.</p>
     <div class="kpi-grid">
       <div class="kpi">
