@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Xaqiijinta Suuqa Caabudwaaq — Waayeel (20 Sano)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-subtle: #F4F4F6;
+    --border: #E5E7EB;
+    --border-strong: #D1D5DB;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --muted: #64748B;
+    --primary: #111827;
+    --primary-ink: #FFFFFF;
+    --accent: #2563EB;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+    --fast: #059669;
+    --fast-soft: #ECFDF5;
+    --fast-border: #A7F3D0;
+    --med: #D97706;
+    --med-soft: #FFFBEB;
+    --med-border: #FDE68A;
+    --skip: #DC2626;
+    --skip-soft: #FEF2F2;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .kpi-val {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .ic {
+    width: 16px; height: 16px; stroke: currentColor; fill: none;
+    stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+  }
+
+  /* Top Header */
+  .hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 16px 18px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--fast); background: var(--fast-soft); border: 1px solid var(--fast-border);
+    padding: 4px 10px; border-radius: 99px;
+  }
+  .lang-btn {
+    border: 1px solid var(--border-strong); background: var(--surface-subtle); color: var(--ink);
+    padding: 5px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .hero h1 { font-size: 1.35rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .hero p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .kpi {
+    background: var(--surface-subtle); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .kpi-lbl { font-size: 0.69rem; font-weight: 600; color: var(--muted); }
+  .kpi-val { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+
+  /* Sections */
+  .content { max-width: 680px; margin: 0 auto; padding: 14px 14px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .sec-head { display: flex; align-items: flex-start; gap: 10px; }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+    background: var(--primary); color: var(--primary-ink);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.78rem;
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .sec-title { font-size: 0.98rem; font-weight: 700; color: var(--ink); }
+  .sec-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  /* Insight Box */
+  .insight-box {
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    border-radius: 12px; padding: 11px 13px; font-size: 0.8rem; color: var(--ink-2);
+    display: flex; gap: 9px; align-items: flex-start;
+  }
+  .insight-box strong { color: var(--ink); }
+
+  /* Rows */
+  .item-row {
+    border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+    background: var(--surface-subtle); display: flex; flex-direction: column; gap: 8px;
+  }
+  .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .item-name { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+  .item-tag {
+    font-size: 0.69rem; font-weight: 600; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+  }
+
+  /* Segmented Controls */
+  .seg-3 {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;
+    background: var(--surface); padding: 3px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .seg-4 {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+  }
+  .opt-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    padding: 8px 6px; border-radius: 8px; font-size: 0.76rem; font-weight: 600;
+    cursor: pointer; text-align: center; transition: all 0.14s; font-family: inherit;
+  }
+  .seg-3 .opt-btn { border-color: transparent; background: transparent; color: var(--muted); }
+  .opt-btn.active { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); font-weight: 700; }
+  .seg-3 .opt-btn.fast.active { background: var(--fast); border-color: var(--fast); color: #fff; }
+  .seg-3 .opt-btn.med.active { background: var(--med); border-color: var(--med); color: #fff; }
+  .seg-3 .opt-btn.skip.active { background: var(--skip); border-color: var(--skip); color: #fff; }
+
+  .choice-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .choice-pill {
+    padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink-2); font-size: 0.77rem; font-weight: 600;
+    cursor: pointer; transition: all 0.13s; font-family: inherit;
+  }
+  .choice-pill.active { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+
+  /* Price Inputs */
+  .price-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 11px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-subtle);
+  }
+  .price-lbl { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+  .price-sub { font-size: 0.7rem; color: var(--muted); }
+  .usd-box {
+    display: flex; align-items: center; gap: 4px; width: 108px; flex-shrink: 0;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 9px; padding: 0 9px; height: 36px;
+  }
+  .usd-box:focus-within { border-color: var(--ink); }
+  .usd-box span { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .usd-box input {
+    width: 100%; border: none; outline: none; background: transparent;
+    font-size: 0.86rem; font-weight: 700; color: var(--ink); font-family: inherit;
+  }
+  .note-area {
+    width: 100%; min-height: 68px; border-radius: 11px; border: 1px solid var(--border-strong);
+    background: var(--surface-subtle); color: var(--ink); padding: 10px 12px;
+    font-size: 0.84rem; font-family: inherit; outline: none; resize: vertical;
+  }
+  .note-area:focus { border-color: var(--ink); background: var(--surface); }
+
+  /* Collapsible Full Summary of His Picks */
+  .acc-btn {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface-subtle); border: 1px solid var(--border);
+    padding: 11px 13px; border-radius: 11px; color: var(--ink);
+    font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .acc-body { display: none; flex-direction: column; gap: 10px; padding-top: 4px; }
+  .acc-body.open { display: flex; }
+  .sum-group { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; }
+  .sum-group h4 { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 5px; }
+  .m-tag {
+    font-size: 0.73rem; font-weight: 600; padding: 3px 8px; border-radius: 7px;
+    background: var(--fast-soft); color: var(--fast); border: 1px solid var(--fast-border);
+  }
+  .m-tag.med { background: var(--med-soft); color: var(--med); border-color: var(--med-border); }
+
+  /* Floating Bottom Send Bar */
+  .dock {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .dock-in { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+  .btn {
+    height: 44px; border-radius: 11px; font-size: 0.86rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn-sec { background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); }
+  .btn-wa { background: var(--fast); border: 1px solid var(--fast); color: #FFFFFF; }
+
+  .toast {
+    position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+    background: var(--primary); color: #fff; padding: 9px 16px; border-radius: 10px;
+    font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="eyebrow" data-i18n="eyebrow">Suuqa Caabudwaaq · Xaqiijin Gaar ah</span>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
+    </div>
+    <h1 data-i18n="title">Waayeel — Xaqiijinta Xogta Suuqa (20 Sano)</h1>
+    <p data-i18n="subtitle">Mahadsanid Waayeel. Waxaan si qoto dheer u darsay liiskii aad soo dirtay. Fadlan 60 ilbiriqsi ku xaqiiji 4-tan qodob si dalabkeenu u noqdo mid 100% sax ah.</p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-lbl" data-i18n="kFast">Aad u Gadma</div>
+        <div class="kpi-val num" style="color:var(--fast)">30</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl" data-i18n="kMed">Dhexdhexaad</div>
+        <div class="kpi-val num" style="color:var(--med)">36</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl" data-i18n="kSkip">La Reebay</div>
+        <div class="kpi-val num" style="color:var(--muted)">47</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- INSIDER ANALYSIS CALLOUT (Proves Deep Analysis!) -->
+  <div class="insight-box">
+    <svg class="ic" style="color:var(--accent);margin-top:2px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <div data-i18n="insight">
+      <strong>Falanqaynta Liiskaaga:</strong> Waxaan ogaanay in xoogga Caabudwaaq yahay <strong>iPhone 11–14 Pro Max</strong>, <strong>Samsung A03s–A16</strong> (Sanduuqa Cad ee SVC-SEVT), iyo <strong>Infinix Smart 8 + Hot 40i</strong> <em>(labaduba waa isku hal shaashad universal ah X6525 = 30 xabbo oo hal nooc ah!)</em>, iyo baytariga <strong>EB-BA217ABY</strong> oo u gala A12/A13/A03s/A04s/A21s.
+    </div>
+  </div>
+
+  <!-- SECTION 1: 3 SKIP+QTY CATCHES -->
+  <section class="card">
+    <div class="sec-head">
+      <span class="step-num">1</span>
+      <div>
+        <div class="sec-title" data-i18n="s1Title">Xaqiiji 3-dan Nooc (Tiro + Skip ayaa ku wada qornaa)</div>
+        <div class="sec-sub" data-i18n="s1Sub">Waxaad saartay tiro kadibna Skip ayaad taabatay — ma inaan ka tagnaa mise way gadmaan?</div>
+      </div>
+    </div>
+    <div id="skipCatches"></div>
+  </section>
+
+  <!-- SECTION 2: 5 BLANK QTY FAST MOVERS -->
+  <section class="card">
+    <div class="sec-head">
+      <span class="step-num">2</span>
+      <div>
+        <div class="sec-title" data-i18n="s2Title">Dooro Tirada 5-tan Nooc ee Kaa Banaanayd</div>
+        <div class="sec-sub" data-i18n="s2Sub">Waxaad u dooratay noocyo muhiim ah laakiin tirada lama taaban — taabo qiyaasta ku habboon.</div>
+      </div>
+    </div>
+    <div id="blankQtys"></div>
+  </section>
+
+  <!-- SECTION 3: QUALITY SPLIT & A16 5G / A17 CHECK -->
+  <section class="card">
+    <div class="sec-head">
+      <span class="step-num">3</span>
+      <div>
+        <div class="sec-title" data-i18n="s3Title">Qaybinta Tayada (10-kii Xabbo) & A16 5G / A17</div>
+        <div class="sec-sub" data-i18n="s3Sub">Maadaama aad dooratay labada tayo, sidee Caabudwaaq loogu kala badsadaa?</div>
+      </div>
+    </div>
+
+    <div class="item-row">
+      <div class="item-name" data-i18n="qIpRatio">iPhone Pro Max: ZY/JK Incell mise GX HK OLED?</div>
+      <div class="choice-wrap" id="ipRatioChips"></div>
+    </div>
+
+    <div class="item-row">
+      <div class="item-name" data-i18n="qSamRatio">Samsung A-Series (White SVC-SEVT): China mise Best?</div>
+      <div class="choice-wrap" id="samRatioChips"></div>
+    </div>
+
+    <div class="item-row">
+      <div class="item-name" data-i18n="qA16">Galaxy A16 5G & A17: Original (~$45+) mise Copy Jaban?</div>
+      <div class="choice-wrap" id="a16Chips"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 5 BENCHMARK LOCAL PRICES -->
+  <section class="card">
+    <div class="sec-head">
+      <span class="step-num">4</span>
+      <div>
+        <div class="sec-title" data-i18n="s4Title">Qiimaha Jumlada Caabudwaaq (5 Nooc Kaliya)</div>
+        <div class="sec-sub" data-i18n="s4Sub">Noo qor qiyaasta aad hadda jumlo ahaan kaga soo iibsato si aan qiimo ka fiican kuugu keeno.</div>
+      </div>
+    </div>
+    <div id="priceRows" style="display:flex;flex-direction:column;gap:8px;"></div>
+    <textarea class="note-area" id="extraNote" placeholder="Faallo dheeraad ah ama nooc kale oo aad rabto inaan ku darno..." oninput="state.note=this.value;save()"></textarea>
+  </section>
+
+  <!-- SECTION 5: HIS FULL ANALYZED SUMMARY (COLLAPSIBLE) -->
+  <section class="card">
+    <button class="acc-btn" onclick="toggleSummary()">
+      <span data-i18n="accLbl">Eeg Liiskaagii Oo Dhammaystiran (30 Fast · 36 Med)</span>
+      <span id="accState" style="color:var(--accent);font-size:0.78rem;">Fur</span>
+    </button>
+    <div class="acc-body" id="accBody">
+      <div class="sum-group">
+        <h4>iPhone Screens (7 Fast · 5 Med)</h4>
+        <div class="tag-cloud">
+          <span class="m-tag">11 (50+)</span><span class="m-tag">11 Pro Max (50+)</span><span class="m-tag">12 Pro Max (50+)</span><span class="m-tag">13 Pro Max (50+)</span><span class="m-tag">14 Pro Max</span><span class="m-tag">XS Max (20)</span><span class="m-tag">X (10)</span>
+          <span class="m-tag med">15 Pro Max (20)</span><span class="m-tag med">12/12 Pro (10)</span><span class="m-tag med">16 Pro Max (5)</span><span class="m-tag med">14 Pro (5)</span><span class="m-tag med">XS (5)</span>
+        </div>
+      </div>
+      <div class="sum-group">
+        <h4>Samsung A-Series (14 Fast · 6 Med)</h4>
+        <div class="tag-cloud">
+          <span class="m-tag">A03s (50+)</span><span class="m-tag">A03 Core (50+)</span><span class="m-tag">A04e (50+)</span><span class="m-tag">A05 (50+)</span><span class="m-tag">A06 (50+)</span><span class="m-tag">A07 (50+)</span><span class="m-tag">A12</span><span class="m-tag">A13 4G (50+)</span><span class="m-tag">A14 5G (50+)</span><span class="m-tag">A15</span><span class="m-tag">A16 4G (50+)</span><span class="m-tag">A16 5G/Plus (50+)</span><span class="m-tag">A17</span><span class="m-tag">A11 (10)</span>
+          <span class="m-tag med">A04s (20)</span><span class="m-tag med">A14 4G (20)</span><span class="m-tag med">A03 (10)</span><span class="m-tag med">A04 (10)</span><span class="m-tag med">A10s (10)</span><span class="m-tag med">A21s (10)</span>
+        </div>
+      </div>
+      <div class="sum-group">
+        <h4>Infinix & Redmi (11 Med)</h4>
+        <div class="tag-cloud">
+          <span class="m-tag med">Smart 8 (20) + Hot 40i (10) [X6525]</span><span class="m-tag med">Smart 9/10 (20)</span><span class="m-tag med">Hot 30i (5)</span>
+          <span class="m-tag med">Redmi Note 10 Pro (10)</span><span class="m-tag med">Note 12 4G (10)</span><span class="m-tag med">Note 13 4G (10)</span><span class="m-tag med">Redmi 13C (10)</span><span class="m-tag med">Note 12 Pro 4G (5)</span><span class="m-tag med">Redmi 12 (5)</span><span class="m-tag med">Redmi 14C (5)</span>
+        </div>
+      </div>
+      <div class="sum-group">
+        <h4>Baytariyada / Batteries (9 Fast · 14 Med)</h4>
+        <div class="tag-cloud">
+          <span class="m-tag">iP 13 Pro Max (50+)</span><span class="m-tag">iP 11 (20)</span><span class="m-tag">iP 11PM (20)</span><span class="m-tag">iP 16PM (20)</span><span class="m-tag">iP 12/12P (10)</span><span class="m-tag">iP 13P (5)</span><span class="m-tag">EB-BA217ABY (20)</span><span class="m-tag">HQ-50SD (10)</span><span class="m-tag">Redmi BN53 (10)</span>
+          <span class="m-tag med">iP XS Max / 14PM / 15PM (20)</span><span class="m-tag med">iP 12PM</span><span class="m-tag med">WT-S-N28 / BA146 / BA156 (20)</span><span class="m-tag med">BL-49TX (10)</span><span class="m-tag med">BN5A (5)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="dock">
+  <div class="dock-in">
+    <button class="btn btn-sec" onclick="copyReply()" data-i18n="copyBtn">Nuqul (Copy)</button>
+    <button class="btn btn-wa" onclick="sendWhatsApp()" data-i18n="waBtn">Xaqiiji & U Dir WhatsApp</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">La koobiyay!</div>
+
+<script>
+const KEY = 'waayeel_verify_v1';
+let lang = 'so';
+
+const SKIP_ITEMS = [
+  { id: 'xr', name: 'iPhone XR (Screen)', noteSo: '10 xabbo + Skip', noteEn: '10 pcs + Skip' },
+  { id: 'smart7', name: 'Infinix Smart 7 (Universal X6515)', noteSo: '20 xabbo + Skip', noteEn: '20 pcs + Skip' },
+  { id: 'n12p5g', name: 'Redmi Note 12 Pro 5G', noteSo: '5 xabbo + Skip', noteEn: '5 pcs + Skip' }
+];
+
+const BLANK_ITEMS = [
+  { id: 'ip14pm', name: 'iPhone 14 Pro Max (Screen)', tag: 'Fast' },
+  { id: 'a12', name: 'Galaxy A12 (Universal M12/F12)', tag: 'Fast' },
+  { id: 'a15', name: 'Galaxy A15 (4G / 5G Copy w/ Frame)', tag: 'Fast' },
+  { id: 'a17', name: 'Galaxy A17 (4G & 5G)', tag: 'Fast' },
+  { id: 'bat12pm', name: 'iPhone 12 Pro Max (Battery)', tag: 'Medium' }
+];
+
+const IP_RATIOS = ['80% Incell / 20% GX', '70% Incell / 30% GX', '50% Incell / 50% GX', 'Badanaa GX OLED'];
+const SAM_RATIOS = ['80% China / 20% Best', '70% China / 30% Best', '50% China / 50% Best', 'Badanaa Best Quality'];
+const A16_OPTS = ['Haa — Original ($45+) way gadataa', 'Maya — Copy jaban baa la rabaa', 'Labadaba (Tiro yar Original)'];
+
+const PRICE_ITEMS = [
+  { id: 'p_a12', name: 'Samsung A12 / A13', sub: 'No Frame China (White SVC-SEVT)' },
+  { id: 'p_13inc', name: 'iPhone 13 Pro Max — Incell', sub: 'ZY Blue Box / JK Incell' },
+  { id: 'p_13gx', name: 'iPhone 13 Pro Max — GX OLED', sub: 'GX HK Black Box' },
+  { id: 'p_13bat', name: 'iPhone 13 Pro Max Battery', sub: 'Plain Black High-Copy' },
+  { id: 'p_s8', name: 'Infinix Smart 8 / Hot 40i', sub: 'Universal Screen X6525' }
+];
+
+const I18N = {
+  so: {
+    eyebrow: 'Suuqa Caabudwaaq · Xaqiijin Gaar ah',
+    title: 'Waayeel — Xaqiijinta Xogta Suuqa (20 Sano)',
+    subtitle: 'Mahadsanid Waayeel. Waxaan si qoto dheer u darsay liiskii aad soo dirtay. Fadlan 60 ilbiriqsi ku xaqiiji 4-tan qodob si dalabkeenu u noqdo mid 100% sax ah.',
+    kFast: 'Aad u Gadma', kMed: 'Dhexdhexaad', kSkip: 'La Reebay',
+    insight: '<strong>Falanqaynta Liiskaaga:</strong> Waxaan ogaanay in xoogga Caabudwaaq yahay <strong>iPhone 11–14 Pro Max</strong>, <strong>Samsung A03s–A16</strong> (Sanduuqa Cad ee SVC-SEVT), iyo <strong>Infinix Smart 8 + Hot 40i</strong> <em>(labaduba waa isku hal shaashad universal ah X6525 = 30 xabbo oo hal nooc ah!)</em>, iyo baytariga <strong>EB-BA217ABY</strong> oo u gala A12/A13/A03s/A04s/A21s.',
+    s1Title: 'Xaqiiji 3-dan Nooc (Tiro + Skip ayaa ku wada qornaa)',
+    s1Sub: 'Waxaad saartay tiro kadibna Skip ayaad taabatay — ma inaan ka tagnaa mise way gadmaan?',
+    s2Title: 'Dooro Tirada 5-tan Nooc ee Kaa Banaanayd',
+    s2Sub: 'Waxaad u dooratay noocyo muhiim ah laakiin tirada lama taaban — taabo qiyaasta ku habboon.',
+    s3Title: 'Qaybinta Tayada (10-kii Xabbo) & A16 5G / A17',
+    s3Sub: 'Maadaama aad dooratay labada tayo, sidee Caabudwaaq loogu kala badsadaa?',
+    qIpRatio: 'iPhone Pro Max: ZY/JK Incell mise GX HK OLED?',
+    qSamRatio: 'Samsung A-Series (White SVC-SEVT): China mise Best?',
+    qA16: 'Galaxy A16 5G & A17: Original (~$45+) mise Copy Jaban?',
+    s4Title: 'Qiimaha Jumlada Caabudwaaq (5 Nooc Kaliya)',
+    s4Sub: 'Noo qor qiyaasta aad hadda jumlo ahaan kaga soo iibsato si aan qiimo ka fiican kuugu keeno.',
+    accLbl: 'Eeg Liiskaagii Oo Dhammaystiran (30 Fast · 36 Med)',
+    copyBtn: 'Nuqul (Copy)', waBtn: 'Xaqiiji & U Dir WhatsApp'
+  },
+  en: {
+    eyebrow: 'Abudwak Market · Personal Verification',
+    title: 'Waayeel — Market Survey Verification (20 Yrs)',
+    subtitle: 'Thank you Waayeel. We thoroughly analyzed your full submission. Please take 60 seconds to confirm these 4 quick points so our stock order is 100% accurate.',
+    kFast: 'Fast Movers', kMed: 'Medium Movers', kSkip: 'Skipped',
+    insight: '<strong>Key Takeaways From Your List:</strong> Abudwak volume is led by <strong>iPhone 11–14 Pro Max</strong>, <strong>Samsung A03s–A16</strong> (White SVC-SEVT Box), and <strong>Infinix Smart 8 + Hot 40i</strong> <em>(both share the exact same X6525 universal screen = 30 pcs combined!)</em>, plus <strong>EB-BA217ABY</strong> covering A12/A13/A03s/A04s/A21s.',
+    s1Title: 'Confirm 3 Items Marked Both Qty + Skip',
+    s1Sub: 'You entered a quantity and also tapped Skip — should we keep or skip these?',
+    s2Title: 'Pick Quantity for 5 Unspecified Fast/Med Items',
+    s2Sub: 'You selected these key models without tapping a quantity — tap the best estimate.',
+    s3Title: 'Quality Grade Split & A16 5G / A17 Check',
+    s3Sub: 'Since you selected both tiers, what is the sales split out of 10 pieces?',
+    qIpRatio: 'iPhone Pro Max: ZY/JK Incell vs GX HK OLED?',
+    qSamRatio: 'Samsung A-Series (White SVC-SEVT): China vs Best?',
+    qA16: 'Galaxy A16 5G & A17: Do buyers pay ~$45+ Original or prefer Copy?',
+    s4Title: 'Current Abudwak Wholesale Prices (5 Benchmark Models)',
+    s4Sub: 'Enter what you currently pay locally so we can beat those prices for you.',
+    accLbl: 'View Your Complete Analyzed List (30 Fast · 36 Med)',
+    copyBtn: 'Copy', waBtn: 'Confirm & Send WhatsApp'
+  }
+};
+
+let state = load();
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch(e) {}
+  return { skips: { xr: 'Skip', smart7: 'Skip', n12p5g: 'Skip' }, qtys: {}, ipRatio: '', samRatio: '', a16: '', prices: {}, note: '' };
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function toggleLang() {
+  lang = lang === 'so' ? 'en' : 'so';
+  document.getElementById('langToggle').textContent = lang === 'so' ? 'EN' : 'SO';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (k === 'insight') el.innerHTML = I18N[lang][k];
+    else el.textContent = I18N[lang][k];
+  });
+  render();
+}
+
+function toggleSummary() {
+  const body = document.getElementById('accBody');
+  const open = body.classList.toggle('open');
+  document.getElementById('accState').textContent = open ? (lang === 'so' ? 'Xidh' : 'Hide') : (lang === 'so' ? 'Fur' : 'Show');
+}
+
+function render() {
+  // 1. Skip catches
+  document.getElementById('skipCatches').innerHTML = SKIP_ITEMS.map(it => {
+    const cur = state.skips[it.id] || '';
+    const keepF = lang === 'so' ? 'Hayso (Fast)' : 'Keep (Fast)';
+    const keepM = lang === 'so' ? 'Hayso (Med)' : 'Keep (Med)';
+    const skipL = lang === 'so' ? 'Ka tag (Skip)' : 'Skip';
+    return `<div class="item-row">
+      <div class="item-top">
+        <span class="item-name">${it.name}</span>
+        <span class="item-tag">${lang==='so'?it.noteSo:it.noteEn}</span>
+      </div>
+      <div class="seg-3">
+        <button class="opt-btn fast ${cur==='Fast'?'active':''}" onclick="state.skips['${it.id}']='Fast';save();render()">${keepF}</button>
+        <button class="opt-btn med ${cur==='Med'?'active':''}" onclick="state.skips['${it.id}']='Med';save();render()">${keepM}</button>
+        <button class="opt-btn skip ${cur==='Skip'?'active':''}" onclick="state.skips['${it.id}']='Skip';save();render()">${skipL}</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // 2. Blank Qtys
+  document.getElementById('blankQtys').innerHTML = BLANK_ITEMS.map(it => {
+    const cur = state.qtys[it.id] || '';
+    return `<div class="item-row">
+      <div class="item-top">
+        <span class="item-name">${it.name}</span>
+        <span class="item-tag">${it.tag}</span>
+      </div>
+      <div class="seg-4">
+        ${['5 pcs','10 pcs','20 pcs','50+'].map(q =>
+          `<button class="opt-btn ${cur===q?'active':''}" onclick="state.qtys['${it.id}']='${q}';save();render()">${q}</button>`
+        ).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  // 3. Ratios
+  document.getElementById('ipRatioChips').innerHTML = IP_RATIOS.map(opt =>
+    `<button class="choice-pill ${state.ipRatio===opt?'active':''}" onclick="state.ipRatio='${opt}';save();render()">${opt}</button>`
+  ).join('');
+  document.getElementById('samRatioChips').innerHTML = SAM_RATIOS.map(opt =>
+    `<button class="choice-pill ${state.samRatio===opt?'active':''}" onclick="state.samRatio='${opt}';save();render()">${opt}</button>`
+  ).join('');
+  document.getElementById('a16Chips').innerHTML = A16_OPTS.map(opt =>
+    `<button class="choice-pill ${state.a16===opt?'active':''}" onclick="state.a16='${opt}';save();render()">${opt}</button>`
+  ).join('');
+
+  // 4. Local Prices
+  document.getElementById('priceRows').innerHTML = PRICE_ITEMS.map(it => `
+    <div class="price-row">
+      <div>
+        <div class="price-lbl">${it.name}</div>
+        <div class="price-sub">${it.sub}</div>
+      </div>
+      <div class="usd-box">
+        <span>$</span>
+        <input type="number" step="0.5" inputmode="decimal" class="num" placeholder="0.00"
+               value="${(state.prices[it.id]||'').replace(/"/g,'&quot;')}"
+               oninput="state.prices['${it.id}']=this.value;save()">
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('extraNote').value = state.note || '';
+}
+
+function buildReplyText() {
+  let out = `XAAQIIJINTA WAAYEEL (CAABUDWAAQ - 20 SANO)\n\n`;
+  out += `1) 3-dii Nooc (Skip/Qty):\n`;
+  SKIP_ITEMS.forEach(it => { out += `- ${it.name}: ${state.skips[it.id] || 'Skip'}\n`; });
+  out += `\n2) Tirada 5-ta Nooc:\n`;
+  BLANK_ITEMS.forEach(it => { out += `- ${it.name}: ${state.qtys[it.id] || 'Lama dooran'}\n`; });
+  out += `\n3) Qaybinta Tayada:\n`;
+  out += `- iPhone (Incell vs GX): ${state.ipRatio || '-'}\n`;
+  out += `- Samsung (China vs Best): ${state.samRatio || '-'}\n`;
+  out += `- A16 5G & A17: ${state.a16 || '-'}\n`;
+  out += `\n4) Qiimaha Jumlada Caabudwaaq ($):\n`;
+  PRICE_ITEMS.forEach(it => {
+    const v = state.prices[it.id];
+    out += `- ${it.name}: ${v ? '$' + v : '-'}\n`;
+  });
+  if (state.note && state.note.trim()) out += `\nFaallo: ${state.note.trim()}\n`;
+  return out;
+}
+
+function copyReply() {
+  const txt = buildReplyText();
+  navigator.clipboard.writeText(txt).then(() => showToast(lang==='so'?'La koobiyay! Ku dheji WhatsApp':'Copied! Paste in WhatsApp'));
+}
+
+function sendWhatsApp() {
+  const txt = buildReplyText();
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+render();
+</script>
+</body>
+</html>
