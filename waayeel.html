@@ -196,10 +196,26 @@
 
   /* Collapsible Full Summary of His Picks */
   .acc-btn {
-    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     background: var(--surface-subtle); border: 1px solid var(--border);
-    padding: 11px 13px; border-radius: 11px; color: var(--ink);
-    font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    padding: 12px 14px; border-radius: 13px; color: var(--ink);
+    cursor: pointer; font-family: inherit; text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .acc-btn:hover { background: #EEF0F4; border-color: var(--border-strong); }
+  .acc-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .acc-ic {
+    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--ink); display: inline-flex; align-items: center; justify-content: center;
+  }
+  .acc-title { font-size: 0.88rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .acc-meta { display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 0.72rem; font-weight: 600; }
+  .acc-pill {
+    flex-shrink: 0; padding: 6px 13px; border-radius: 9px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    color: var(--ink); font-size: 0.76rem; font-weight: 700;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   }
   .acc-body { display: none; flex-direction: column; gap: 10px; padding-top: 4px; }
   .acc-body.open { display: flex; }
@@ -351,8 +367,19 @@
   <!-- SECTION 5: HIS FULL ANALYZED SUMMARY (COLLAPSIBLE) -->
   <section class="card">
     <button class="acc-btn" onclick="toggleSummary()">
-      <span data-i18n="accLbl">Eeg Liiskaagii Oo Dhammaystiran (30 Fast · 36 Med)</span>
-      <span id="accState" style="color:var(--accent);font-size:0.78rem;">Fur</span>
+      <span class="acc-left">
+        <span class="acc-ic">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <span>
+          <span class="acc-title" style="display:block;" data-i18n="accLbl">Liiskaagii Oo Dhammaystiran</span>
+          <span class="acc-meta">
+            <span style="color:var(--fast);">30 Fast</span>
+            <span style="color:var(--med);">36 Medium</span>
+          </span>
+        </span>
+      </span>
+      <span class="acc-pill" id="accState">Fur</span>
     </button>
     <div class="acc-body" id="accBody">
       <div class="sum-group">
@@ -445,7 +472,7 @@ const I18N = {
     qA16: 'Galaxy A16 5G & A17: Original (~$45+) mise Copy Jaban?',
     s4Title: 'Qiimaha Jumlada Caabudwaaq (5 Nooc Kaliya)',
     s4Sub: 'Noo qor qiyaasta aad hadda jumlo ahaan kaga soo iibsato si aan qiimo ka fiican kuugu keeno.',
-    accLbl: 'Eeg Liiskaagii Oo Dhammaystiran (30 Fast · 36 Med)',
+    accLbl: 'Liiskaagii Oo Dhammaystiran',
     copyBtn: 'Nuqul (Copy)', waBtn: 'Xaqiiji & U Dir WhatsApp'
   },
   en: {
@@ -465,7 +492,7 @@ const I18N = {
     qA16: 'Galaxy A16 5G & A17: Do buyers pay ~$45+ Original or prefer Copy?',
     s4Title: 'Current Abudwak Wholesale Prices (5 Benchmark Models)',
     s4Sub: 'Enter what you currently pay locally so we can beat those prices for you.',
-    accLbl: 'View Your Complete Analyzed List (30 Fast · 36 Med)',
+    accLbl: 'Your Complete Analyzed List',
     copyBtn: 'Copy', waBtn: 'Confirm & Send WhatsApp'
   }
 };
